@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.fooddelivery.controllers.LoginController"
+      stylesheets="@../css/food-delivery.css"
+      alignment="CENTER">
+    <padding>
+        <Insets top="40" bottom="40" left="40" right="40"/>
+    </padding>
+    <VBox styleClass="login-form" spacing="24" maxWidth="450">
+        <Label text="Food Delivery" styleClass="login-title"/>
+        <Label text="Вход в систему" styleClass="label-subtitle"/>
+
+        <VBox spacing="12">
+            <Label text="Логин:" styleClass="label"/>
+            <TextField fx:id="loginField" promptText="Введите ваш логин" styleClass="text-field"/>
+        </VBox>
+
+        <VBox spacing="12">
+            <Label text="Пароль:" styleClass="label"/>
+            <PasswordField fx:id="passwordField" promptText="Введите ваш пароль" styleClass="password-field"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" textFill="red" alignment="CENTER" styleClass="label"/>
+
+        <HBox spacing="16" alignment="CENTER">
+            <Button text="Войти" onAction="#handleLogin" styleClass="button"/>
+            <Button text="Регистрация" onAction="#handleRegister" styleClass="button-secondary"/>
+        </HBox>
+    </VBox>
+</VBox>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/food-delivery.css"
+      fx:controller="com.example.fooddelivery.controllers.OrderListController">
+    <Label text="Мои заказы" style="-fx-font-size: 16px;"/>
+    <TableView fx:id="ordersTable" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="colOrderId" text="ID заказа" prefWidth="100"/>
+            <TableColumn fx:id="colRestaurant" text="Ресторан" prefWidth="150"/>
+            <TableColumn fx:id="colStatus" text="Статус" prefWidth="120"/>
+            <TableColumn fx:id="colTotal" text="Сумма" prefWidth="80"/>
+        </columns>
+    </TableView>
+    <HBox spacing="10" alignment="CENTER">
+        <padding>
+            <Insets top="10" bottom="10" left="10" right="10"/>
+        </padding>
+        <Button fx:id="btnLeaveReview" text="Оставить отзыв" onAction="#handleLeaveReview"/>
+    </HBox>
+</VBox>

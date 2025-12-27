@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/food-delivery.css"
+      fx:controller="com.example.fooddelivery.controllers.ManagerOrdersController">
+    <Label text="Заказы ресторана" style="-fx-font-size: 16px;"/>
+    <TableView fx:id="tableViewOrders" prefHeight="400">
+        <columns>
+            <TableColumn fx:id="colOrderId" text="ID заказа" prefWidth="100"/>
+            <TableColumn fx:id="colCustomer" text="Клиент" prefWidth="150"/>
+            <TableColumn fx:id="colRestaurant" text="Ресторан" prefWidth="150"/>
+            <TableColumn fx:id="colTotal" text="Сумма" prefWidth="100"/>
+        </columns>
+    </TableView>
+    <HBox spacing="10" alignment="CENTER" padding="10">
+        <Button text="Подтвердить" onAction="#handleConfirmOrder"/>
+        <Button text="Отменить" onAction="#handleCancelOrder"/>
+    </HBox>
+</VBox>

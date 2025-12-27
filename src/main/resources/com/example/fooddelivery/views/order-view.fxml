@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/food-delivery.css"
+      fx:controller="com.example.fooddelivery.controllers.OrderController">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Клиент:"/>
+        <ComboBox fx:id="comboCustomers" prefWidth="150"/>
+        <Label text="Ресторан:"/>
+        <ComboBox fx:id="comboRestaurants" prefWidth="150"/>
+        <Button fx:id="btnCreateOrder" text="Создать заказ" onAction="#handleCreateOrder"/>
+    </HBox>
+
+    <TableView fx:id="tableViewOrders" prefHeight="200" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colOrderId" text="ID заказа" prefWidth="100"/>
+            <TableColumn fx:id="colCustomer" text="Клиент" prefWidth="120"/>
+            <TableColumn fx:id="colRestaurant" text="Ресторан" prefWidth="120"/>
+            <TableColumn fx:id="colStatus" text="Статус" prefWidth="100"/>
+            <TableColumn fx:id="colTotal" text="Сумма" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Блюдо:"/>
+        <ComboBox fx:id="comboMenuItems" prefWidth="180"/>
+        <Label text="Кол-во:"/>
+        <Spinner fx:id="spinnerQuantity" prefWidth="60"/>
+        <Button fx:id="btnAddItem" text="Добавить" onAction="#handleAddItem"/>
+        <Button fx:id="btnConfirm" text="Подтвердить" onAction="#handleConfirm"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" layoutY="10">
+        <Label text="Рейтинг (1-5):"/>
+        <TextField fx:id="reviewRating" prefWidth="50"/>
+        <Label text="Комментарий:"/>
+        <TextArea fx:id="reviewComment" prefHeight="30" prefWidth="200"/>
+        <Button fx:id="btnSubmitReview" text="Оставить отзыв" onAction="#handleSubmitReview"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/food-delivery.css"
+      fx:controller="com.example.fooddelivery.controllers.CustomerMainController">
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <padding>
+            <Insets top="10" bottom="10" left="10" right="10"/>
+        </padding>
+        <Label fx:id="welcomeLabel" style="-fx-font-size: 16px;"/>
+        <Button text="Выйти" onAction="#handleLogout"/>
+    </HBox>
+    <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+        <Tab text="Мои заказы">
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" bottom="10" left="10" right="10"/>
+                </padding>
+                <Label text="Ваши заказы"/>
+                <TableView fx:id="ordersTable" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colOrderId" text="ID заказа" prefWidth="100"/>
+                        <TableColumn fx:id="colRestaurant" text="Ресторан" prefWidth="150"/>
+                        <TableColumn fx:id="colStatus" text="Статус" prefWidth="150"/>
+                        <TableColumn fx:id="colTotal" text="Сумма" prefWidth="80"/>
+                    </columns>
+                </TableView>
+                <Button fx:id="btnRefreshOrders" text="Обновить"/>
+            </VBox>
+        </Tab>
+        <Tab fx:id="restaurantsTab" text="Рестораны">
+            <!-- Контент загружается динамически -->
+        </Tab>
+    </TabPane>
+</VBox>

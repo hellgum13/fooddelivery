@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.Label?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/food-delivery.css"
+      fx:controller="com.example.fooddelivery.controllers.ManagerAnalyticsController">
+
+    <Label text="Аналитика ресторана" style="-fx-font-size: 16px; -fx-padding: 10;"/>
+    <BarChart fx:id="performanceChart" prefHeight="400" prefWidth="600">
+        <xAxis>
+            <CategoryAxis label="Показатель"/>
+        </xAxis>
+        <yAxis>
+            <NumberAxis label="Значение"/>
+        </yAxis>
+    </BarChart>
+    <!-- Убрана кнопка "Обновить данные" — график инициализируется автоматически -->
+</VBox>

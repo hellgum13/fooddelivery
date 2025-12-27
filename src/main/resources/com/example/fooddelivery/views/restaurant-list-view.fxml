@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/food-delivery.css"
+      fx:controller="com.example.fooddelivery.controllers.RestaurantListController">
+    <padding>
+        <Insets top="10" bottom="10" left="10" right="10"/>
+    </padding>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Поиск ресторанов или блюд..." prefWidth="200"/>
+        <Button text="Поиск" onAction="#handleSearch"/>
+    </HBox>
+    <TableView fx:id="restaurantsTable" prefHeight="400">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colName" text="Название" prefWidth="150"/>
+            <TableColumn fx:id="colAddress" text="Адрес" prefWidth="150"/>
+            <TableColumn fx:id="colCuisine" text="Кухня" prefWidth="100"/>
+            <TableColumn fx:id="colRating" text="Рейтинг" prefWidth="80"/>
+        </columns>
+    </TableView>
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Создать заказ" onAction="#handleCreateOrder"/>
+    </HBox>
+</VBox>

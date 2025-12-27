@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/food-delivery.css"
+      fx:controller="com.example.fooddelivery.controllers.MainController">
+
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <Button fx:id="btnOrders" mnemonicParsing="false" onAction="#handleOrders" text="Управление заказами">
+        <font>
+            <Font size="14.0" />
+        </font>
+    </Button>
+    <Button fx:id="btnRestaurants" mnemonicParsing="false" onAction="#handleRestaurants" text="Рестораны и меню">
+        <font>
+            <Font size="14.0" />
+        </font>
+    </Button>
+    <Button fx:id="btnDelivery" mnemonicParsing="false" onAction="#handleDelivery" text="Доставка">
+        <font>
+            <Font size="14.0" />
+        </font>
+    </Button>
+    <Button fx:id="btnAnalytics" mnemonicParsing="false" onAction="#handleAnalytics" text="Аналитика">
+        <font>
+            <Font size="14.0" />
+        </font>
+    </Button>
+</VBox>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/food-delivery.css"
+      fx:controller="com.example.fooddelivery.controllers.CourierMainController">
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <padding>
+            <Insets top="10" bottom="10" left="10" right="10"/>
+        </padding>
+        <Label fx:id="welcomeLabel" style="-fx-font-size: 16px;"/>
+        <Button text="Выйти" onAction="#handleLogout"/>
+    </HBox>
+    <TabPane fx:id="courierTabPane" tabClosingPolicy="UNAVAILABLE">
+        <Tab text="Мои заказы">
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" bottom="10" left="10" right="10"/>
+                </padding>
+                <Label text="Список моих заказов"/>
+                <TableView fx:id="availableOrdersTable" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colOrderId" text="ID заказа" prefWidth="100"/>
+                        <TableColumn fx:id="colCustomer" text="Клиент" prefWidth="150"/>
+                        <TableColumn fx:id="colRestaurant" text="Ресторан" prefWidth="150"/>
+                        <TableColumn fx:id="colStatus" text="Статус" prefWidth="150"/>
+                        <TableColumn fx:id="colTotal" text="Сумма" prefWidth="80"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="10" alignment="CENTER">
+                    <padding>
+                        <Insets top="10" bottom="10" left="10" right="10"/>
+                    </padding>
+                    <Button fx:id="btnTakeOrder" text="Взять заказ" onAction="#handleTakeOrder"/>
+                    <Button fx:id="btnStartDelivery" text="Начать доставку" onAction="#handleStartDelivery"/>
+                    <Button fx:id="btnCompleteDelivery" text="Завершить доставку" onAction="#handleCompleteDelivery"/>
+                </HBox>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

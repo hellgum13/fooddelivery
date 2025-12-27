@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/food-delivery.css"
+      fx:controller="com.example.fooddelivery.controllers.ManagerMainController">
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <padding>
+            <Insets top="10" bottom="10" left="10" right="10"/>
+        </padding>
+        <Label fx:id="welcomeLabel" style="-fx-font-size: 16px;"/>
+        <Button text="Выйти" onAction="#handleLogout"/>
+    </HBox>
+    <TabPane fx:id="managerTabPane" tabClosingPolicy="UNAVAILABLE">
+        <Tab text="Заказы">
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" bottom="10" left="10" right="10"/>
+                </padding>
+                <Label text="Заказы вашего ресторана"/>
+                <TableView fx:id="ordersTable" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colOrderId" text="ID заказа" prefWidth="100"/>
+                        <TableColumn fx:id="colCustomer" text="Клиент" prefWidth="150"/>
+                        <TableColumn fx:id="colStatus" text="Статус" prefWidth="150"/>
+                        <TableColumn fx:id="colTotal" text="Сумма" prefWidth="80"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="10" alignment="CENTER">
+                    <padding>
+                        <Insets top="10" bottom="10" left="10" right="10"/>
+                    </padding>
+                    <Button fx:id="btnConfirm" text="Подтвердить" onAction="#handleConfirmOrder"/>
+                    <Button fx:id="btnStartPrep" text="Начать приготовление" onAction="#handleStartPreparation"/>
+                    <Button fx:id="btnMarkReady" text="Готов к выдаче" onAction="#handleMarkReady"/>
+                    <Button text="Обновить" onAction="#handleRefresh"/>
+                </HBox>
+            </VBox>
+        </Tab>
+        <Tab text="Меню">
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" bottom="10" left="10" right="10"/>
+                </padding>
+                <Label text="Управление меню"/>
+                <TableView fx:id="menuTable" prefHeight="200">
+                    <columns>
+                        <TableColumn fx:id="colMenuItemId" text="ID" prefWidth="80"/>
+                        <TableColumn fx:id="colMenuItemName" text="Название" prefWidth="200"/>
+                        <TableColumn fx:id="colMenuItemPrice" text="Цена" prefWidth="100"/>
+                        <TableColumn fx:id="colMenuItemCategory" text="Категория" prefWidth="150"/>
+                    </columns>
+                </TableView>
+                <GridPane hgap="10" vgap="5">
+                    <padding>
+                        <Insets top="10" bottom="10" left="10" right="10"/>
+                    </padding>
+                    <Label text="Название:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="itemNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Цена:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="itemPriceField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Категория:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="itemCategoryField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+                <HBox spacing="10" alignment="CENTER">
+                    <padding>
+                        <Insets top="10" bottom="10" left="10" right="10"/>
+                    </padding>
+                    <Button fx:id="btnAddItem" text="Добавить в меню" onAction="#handleAddMenuItem"/>
+                    <Button fx:id="btnRemoveItem" text="Удалить из меню" onAction="#handleRemoveMenuItem"/>
+                </HBox>
+            </VBox>
+        </Tab>
+        <Tab text="Аналитика">
+            <VBox spacing="15">
+                <padding>
+                    <Insets top="20" bottom="20" left="20" right="20"/>
+                </padding>
+                <Label fx:id="totalOrdersLabel" style="-fx-font-size: 14px;"/>
+                <Label fx:id="avgOrderAmountLabel" style="-fx-font-size: 14px;"/>
+                <Label fx:id="restaurantRatingLabel" style="-fx-font-size: 14px;"/>
+                <Label fx:id="revenueLabel" style="-fx-font-size: 14px;"/>
+                <Button text="Обновить данные" onAction="#handleRefresh"/>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

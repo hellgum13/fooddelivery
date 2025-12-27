@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/food-delivery.css"
+      fx:controller="com.example.fooddelivery.controllers.AdminMainController">
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <padding>
+            <Insets top="10" bottom="10" left="10" right="10"/>
+        </padding>
+        <Label fx:id="welcomeLabel" style="-fx-font-size: 16px;"/>
+        <Button text="Выйти" onAction="#handleLogout"/>
+    </HBox>
+    <TabPane fx:id="adminTabPane" tabClosingPolicy="UNAVAILABLE">
+        <Tab text="Пользователи">
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" bottom="10" left="10" right="10"/>
+                </padding>
+                <Label text="Управление пользователями"/>
+                <TableView fx:id="usersTable" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colUserId" text="ID" prefWidth="80"/>
+                        <TableColumn fx:id="colUserName" text="Имя" prefWidth="150"/>
+                        <TableColumn fx:id="colUserRole" text="Роль" prefWidth="100"/>
+                        <TableColumn fx:id="colUserLogin" text="Логин" prefWidth="120"/>
+                    </columns>
+                </TableView>
+                <Label text="Создать менеджера"/>
+                <GridPane hgap="10" vgap="5">
+                    <padding>
+                        <Insets top="10" bottom="10" left="10" right="10"/>
+                    </padding>
+                    <Label text="Имя:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="managerNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Логин:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="managerLoginField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Пароль:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="managerPasswordField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Телефон:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="managerPhoneField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label text="Email:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="managerEmailField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    <Label text="Ресторан:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="managerRestaurantCombo" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                </GridPane>
+                <HBox spacing="10" alignment="CENTER">
+                    <Button fx:id="btnCreateManager" text="Создать менеджера" onAction="#handleCreateManager"/>
+                    <Button text="Обновить" onAction="#handleRefresh"/>
+                </HBox>
+            </VBox>
+        </Tab>
+        <Tab text="Рестораны">
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" bottom="10" left="10" right="10"/>
+                </padding>
+                <Label text="Управление ресторанами"/>
+                <TableView fx:id="restaurantsTable" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colRestId" text="ID" prefWidth="80"/>
+                        <TableColumn fx:id="colRestName" text="Название" prefWidth="150"/>
+                        <TableColumn fx:id="colRestAddress" text="Адрес" prefWidth="150"/>
+                        <TableColumn fx:id="colRestCuisine" text="Кухня" prefWidth="120"/>
+                    </columns>
+                </TableView>
+                <Label text="Добавить ресторан"/>
+                <GridPane hgap="10" vgap="5">
+                    <padding>
+                        <Insets top="10" bottom="10" left="10" right="10"/>
+                    </padding>
+                    <Label text="Название:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="restNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Адрес:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="restAddressField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Кухня:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="restCuisineField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+                <HBox spacing="10" alignment="CENTER">
+                    <Button fx:id="btnAddRestaurant" text="Добавить ресторан" onAction="#handleAddRestaurant"/>
+                    <Button fx:id="btnRemoveRestaurant" text="Удалить ресторан" onAction="#handleRemoveRestaurant"/>
+                    <Button text="Обновить" onAction="#handleRefresh"/>
+                </HBox>
+            </VBox>
+        </Tab>
+        <Tab text="Аналитика">
+            <VBox spacing="15">
+                <padding>
+                    <Insets top="20" bottom="20" left="20" right="20"/>
+                </padding>
+                <Label fx:id="totalRevenueLabel" style="-fx-font-size: 14px;"/>
+                <Label fx:id="totalOrdersLabel" style="-fx-font-size: 14px;"/>
+                <Label fx:id="activeRestaurantsLabel" style="-fx-font-size: 14px;"/>
+                <Label fx:id="forecastLabel" style="-fx-font-size: 13px; -fx-wrap-text: true;"/>
+                <Button text="Обновить данные" onAction="#handleRefresh"/>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

@@ -1,0 +1,11 @@
+C1|CUSTOMER|Анна Петрова|+79001234567|anna@example.com|anna|password123|ул. Гагарина, 20
+C2|CUSTOMER|Иван Сидоров|+79009876543|ivan@example.com|ivan|qwerty|пр. Мира, 30
+C3|CUSTOMER|Елена Козлова|+79005556667|elena@example.com|elena|secret|ул. Советская, 5
+
+K1|COURIER|Дмитрий Иванов|+79001112223|dmitry@example.com|dmitry|courier123|Автомобиль
+K2|COURIER|Мария Петрова|+79003334445|maria@example.com|maria|delivery456|Мотоцикл
+
+M1|MANAGER|Ольга Смирнова|+79007778889|olga@example.com|olga|manager123|R001
+M2|MANAGER|Алексей Кузнецов|+79009990001|alex@example.com|alex|admin456|R002
+
+A1|ADMIN|Администратор|+79000000000|admin@example.com|admin|adminpass|
